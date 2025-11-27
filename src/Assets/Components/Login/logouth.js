@@ -1,15 +1,18 @@
-import { useAuth0 } from "@auth0/auth0-react";
+import React from "react";
+import { useNavigate } from "react-router-dom";
 
-const LogoutButton = () => {
-  const { logout } = useAuth0();
+export default function Logouth() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    // Lógica de cierre de sesión
+    localStorage.removeItem("token"); // o cualquier dato de sesión
+    navigate("/login"); // Redirige al login
+  };
+
   return (
-    <button
-      onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}
-      className="button logout"
-    >
-      Log Out
+    <button onClick={handleLogout} className="text-white">
+      Cerrar Sesión
     </button>
   );
-};
-
-export default LogoutButton;
+}

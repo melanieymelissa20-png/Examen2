@@ -24,11 +24,13 @@ function Sidebar() {
         open ? "w-64" : "w-20"
       } bg-gray-900 text-white h-screen p-5 pt-8 relative duration-300`}
     >
+      {/* Botón menú */}
       <FiMenu
         className="absolute cursor-pointer -right-3 top-9 w-7 h-7 bg-gray-800 rounded-full border border-gray-700"
         onClick={() => setOpen(!open)}
       />
 
+      {/* Logo y título */}
       <div className="flex items-center gap-x-4">
         <img
           src="/logo192.png"
@@ -43,10 +45,11 @@ function Sidebar() {
             !open ? "scale-0" : ""
           }`}
         >
-          EQUILIBRIO
+          Lobil
         </h1>
       </div>
 
+      {/* Menú */}
       <ul className="pt-6">
         {menuItems.map((item) => (
           <li key={item.to}>
@@ -67,6 +70,7 @@ function Sidebar() {
           </li>
         ))}
 
+        {/* Logout */}
         <li
           onClick={() => navigate("/")}
           className={`${linkBase} hover:bg-red-600`}
