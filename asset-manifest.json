@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/Examen2/static/css/main.b5e17354.css",
-    "main.js": "/Examen2/static/js/main.8b04b833.js",
+    "main.js": "/Examen2/static/js/main.5c6054d4.js",
     "index.html": "/Examen2/index.html",
     "main.b5e17354.css.map": "/Examen2/static/css/main.b5e17354.css.map",
-    "main.8b04b833.js.map": "/Examen2/static/js/main.8b04b833.js.map"
+    "main.5c6054d4.js.map": "/Examen2/static/js/main.5c6054d4.js.map"
   },
   "entrypoints": [
     "static/css/main.b5e17354.css",
-    "static/js/main.8b04b833.js"
+    "static/js/main.5c6054d4.js"
   ]
 }
