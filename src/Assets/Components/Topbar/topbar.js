@@ -1,67 +1,49 @@
-import { useState } from "react";
-import {
-  Disclosure,
-  DisclosureButton,
-  DisclosurePanel,
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuItems,
-} from "@headlessui/react";
-import { Bars3Icon, BellIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import { useNavigate } from "react-router-dom";
-
-const navigation = [
-  { name: "Team", href: "#", current: false },
-  { name: "Projects", href: "#", current: false },
-  { name: "Calendar", href: "#", current: false },
-  { name: "Reports", href: "#", current: false },
-];
-
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
+import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
+import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline'
+ 
+const user = {
+  name: 'Tom Cook',
+  email: 'tom@example.com',
+  imageUrl:
+    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80%27',
 }
-
+const navigation = [
+  { name: 'Dashboard', href: '#', current: true },
+  { name: 'Team', href: '#', current: false },
+  { name: 'Projects', href: '#', current: false },
+  { name: 'Calendar', href: '#', current: false },
+  { name: 'Reports', href: '#', current: false },
+]
+const userNavigation = [
+  { name: 'Your profile', href: '#' },
+  { name: 'Settings', href: '#' },
+  { name: 'Sign out', href: '#' },
+]
+ 
+function classNames(...classes) {
+  return classes.filter(Boolean).join(' ')
+}
+ 
 export default function Example() {
-  const navigate = useNavigate();
-
-  // Estado de autenticación: null = no logueado, objeto = logueado
-  const [auth, setAuth] = useState(null);
-  // Ejemplo de usuario para cuando está autenticado
-  const user = auth || {
-    name: "Invitado",
-    email: "invitado@example.com",
-    imageUrl:
-      "https://i.pinimg.com/1200x/93/fe/6c/93fe6c4c91b73140ca864de03805f8c1.jpg",
-  };
-
-  const handleSignIn = () => {
-    // Redirige al login. Aquí podrías pasar redirect intent en state/query.
-    navigate("/login");
-  };
-
-  const handleSignOut = () => {
-    // Tu lógica real de cierre de sesión
-    localStorage.removeItem("token");
-    setAuth(null);
-    navigate("/login");
-  };
-
-  const goToProfile = () => navigate("/perfil");
-  const goToSettings = () => navigate("/configuracion");
-
   return (
     <>
+      {/*
+        This example requires updating your template:
+ 
+        ```
+        <html class="h-full bg-gray-900">
+        <body class="h-full">
+        ```
+      */}
       <div className="min-h-full">
         <Disclosure as="nav" className="bg-gray-800/50">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex h-16 items-center justify-between">
-              {/* Izquierda: logo y navegación */}
               <div className="flex items-center">
                 <div className="shrink-0">
                   <img
-                    alt="Logo Melissa"
-                    src="/Snoppy.png"
+                    alt="Your Company"
+                    src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
                     className="size-8"
                   />
                 </div>
@@ -71,12 +53,12 @@ export default function Example() {
                       <a
                         key={item.name}
                         href={item.href}
-                        aria-current={item.current ? "page" : undefined}
+                        aria-current={item.current ? 'page' : undefined}
                         className={classNames(
                           item.current
-                            ? "bg-gray-950/50 text-white"
-                            : "text-gray-300 hover:bg-white/5 hover:text-white",
-                          "rounded-md px-3 py-2 text-sm font-medium"
+                            ? 'bg-gray-950/50 text-white'
+                            : 'text-gray-300 hover:bg-white/5 hover:text-white',
+                          'rounded-md px-3 py-2 text-sm font-medium',
                         )}
                       >
                         {item.name}
@@ -85,186 +67,117 @@ export default function Example() {
                   </div>
                 </div>
               </div>
-
-              {/* Derecha: notificaciones y menú de usuario */}
               <div className="hidden md:block">
                 <div className="ml-4 flex items-center md:ml-6">
                   <button
                     type="button"
-                    className="relative rounded-full p-1 text-gray-400 hover:text-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
+                    className="relative rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                   >
                     <span className="absolute -inset-1.5" />
-                    <span className="sr-only">Ver notificaciones</span>
-                    <BellIcon aria-hidden="true" className="size-7" />
+                    <span className="sr-only">View notifications</span>
+                    <BellIcon aria-hidden="true" className="size-6" />
                   </button>
-
+ 
                   {/* Profile dropdown */}
                   <Menu as="div" className="relative ml-3">
-                    <MenuButton className="relative flex max-w-xs items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+                    <MenuButton className="relative flex max-w-xs items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+                      <span className="absolute -inset-1.5" />
+                      <span className="sr-only">Open user menu</span>
                       <img
                         alt=""
                         src={user.imageUrl}
-                        className="size-8 rounded-full outline outline-1 -outline-offset-1 outline-white/10"
+                        className="size-8 rounded-full outline -outline-offset-1 outline-white/10"
                       />
                     </MenuButton>
-
+ 
                     <MenuItems
                       transition
-                      className="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-md bg-gray-800 py-1 outline outline-1 -outline-offset-1 outline-white/10 transition data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
+                      className="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-md bg-gray-800 py-1 outline-1 -outline-offset-1 outline-white/10 transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
                     >
-                      {auth ? (
-                        <>
-                          <MenuItem>
-                            <button
-                              onClick={goToProfile}
-                              className="block w-full px-4 py-2 text-left text-sm text-gray-300 data-[focus]:bg-white/5 data-[focus]:outline-none"
-                            >
-                              Your profile
-                            </button>
-                          </MenuItem>
-                          <MenuItem>
-                            <button
-                              onClick={goToSettings}
-                              className="block w-full px-4 py-2 text-left text-sm text-gray-300 data-[focus]:bg-white/5 data-[focus]:outline-none"
-                            >
-                              Settings
-                            </button>
-                          </MenuItem>
-                          <MenuItem>
-                            <button
-                              onClick={handleSignOut}
-                              className="block w-full px-4 py-2 text-left text-sm text-gray-300 data-[focus]:bg-white/5 data-[focus]:outline-none"
-                            >
-                              Sign out
-                            </button>
-                          </MenuItem>
-                        </>
-                      ) : (
-                        <>
-                          <MenuItem>
-                            <button
-                              onClick={handleSignIn}
-                              className="block w-full px-4 py-2 text-left text-sm text-gray-300 data-[focus]:bg-white/5 data-[focus]:outline-none"
-                            >
-                              Iniciar sesión
-                            </button>
-                          </MenuItem>
-                        </>
-                      )}
+                      {userNavigation.map((item) => (
+                        <MenuItem key={item.name}>
+                          <a
+                            href={item.href}
+                            className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
+                          >
+                            {item.name}
+                          </a>
+                        </MenuItem>
+                      ))}
                     </MenuItems>
                   </Menu>
                 </div>
               </div>
-
-              {/* Botón menú móvil */}
               <div className="-mr-2 flex md:hidden">
-                <DisclosureButton className="group relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg白/5 hover:text-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500">
+                {/* Mobile menu button */}
+                <DisclosureButton className="group relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-white/5 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500">
                   <span className="absolute -inset-0.5" />
                   <span className="sr-only">Open main menu</span>
-                  <Bars3Icon
-                    aria-hidden="true"
-                    className="block size-6 group-data-[open]:hidden"
-                  />
-                  <XMarkIcon
-                    aria-hidden="true"
-                    className="hidden size-6 group-data-[open]:block"
-                  />
+                  <Bars3Icon aria-hidden="true" className="block size-6 group-data-open:hidden" />
+                  <XMarkIcon aria-hidden="true" className="hidden size-6 group-data-open:block" />
                 </DisclosureButton>
               </div>
             </div>
           </div>
-
-          {/* Panel móvil */}
+ 
           <DisclosurePanel className="md:hidden">
-            <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3">
+            <div className="space-y-1 px-2 pt-2 pb-3 sm:px-3">
               {navigation.map((item) => (
                 <DisclosureButton
                   key={item.name}
                   as="a"
                   href={item.href}
-                  aria-current={item.current ? "page" : undefined}
+                  aria-current={item.current ? 'page' : undefined}
                   className={classNames(
-                    item.current
-                      ? "bg-gray-950/50 text-white"
-                      : "text-gray-300 hover:bg-white/5 hover:text-white",
-                    "block rounded-md px-3 py-2 text-base font-medium"
+                    item.current ? 'bg-gray-950/50 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white',
+                    'block rounded-md px-3 py-2 text-base font-medium',
                   )}
                 >
                   {item.name}
                 </DisclosureButton>
               ))}
             </div>
-
-            <div className="border-t border-white/10 pb-3 pt-4">
+            <div className="border-t border-white/10 pt-4 pb-3">
               <div className="flex items-center px-5">
                 <div className="shrink-0">
                   <img
                     alt=""
                     src={user.imageUrl}
-                    className="size-10 rounded-full outline outline-1 -outline-offset-1 outline-white/10"
+                    className="size-10 rounded-full outline -outline-offset-1 outline-white/10"
                   />
                 </div>
                 <div className="ml-3">
-                  <div className="text-base/5 font-medium text-white">
-                    {auth ? user.name : "Invitado"}
-                  </div>
-                  <div className="text-sm font-medium text-gray-400">
-                    {auth ? user.email : "No autenticado"}
-                  </div>
+                  <div className="text-base/5 font-medium text-white">{user.name}</div>
+                  <div className="text-sm font-medium text-gray-400">{user.email}</div>
                 </div>
                 <button
                   type="button"
-                  className="relative ml-auto shrink-0 rounded-full p-1 text-gray-400 hover:text-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
+                  className="relative ml-auto shrink-0 rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                 >
                   <span className="absolute -inset-1.5" />
-                  <span className="sr-only">Ver notificaciones</span>
+                  <span className="sr-only">View notifications</span>
                   <BellIcon aria-hidden="true" className="size-6" />
                 </button>
               </div>
-
               <div className="mt-3 space-y-1 px-2">
-                {auth ? (
-                  <>
-                    <DisclosureButton
-                      as="button"
-                      onClick={goToProfile}
-                      className="block w-full rounded-md px-3 py-2 text-left text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white"
-                    >
-                      Your profile
-                    </DisclosureButton>
-                    <DisclosureButton
-                      as="button"
-                      onClick={goToSettings}
-                      className="block w-full rounded-md px-3 py-2 text-left text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white"
-                    >
-                      Settings
-                    </DisclosureButton>
-                    <DisclosureButton
-                      as="button"
-                      onClick={handleSignOut}
-                      className="block w-full rounded-md px-3 py-2 text-left text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white"
-                    >
-                      Sign out
-                    </DisclosureButton>
-                  </>
-                ) : (
+                {userNavigation.map((item) => (
                   <DisclosureButton
-                    as="button"
-                    onClick={handleSignIn}
-                    className="block w-full rounded-md px-3 py-2 text-left text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white"
+                    key={item.name}
+                    as="a"
+                    href={item.href}
+                    className="block rounded-md px-3 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white"
                   >
-                    Iniciar sesión
+                    {item.name}
                   </DisclosureButton>
-                )}
+                ))}
               </div>
             </div>
           </DisclosurePanel>
         </Disclosure>
-
         <main>
-          <div className="mx-auto max-w-7xl">{/* Tu contenido */}</div>
+          <div className="mx-auto max-w-7xl">{/* Your content */}</div>
         </main>
       </div>
     </>
-  );
+  )
 }
