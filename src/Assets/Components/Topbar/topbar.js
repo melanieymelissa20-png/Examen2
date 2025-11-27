@@ -1,23 +1,23 @@
 import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline'
+import Logouth from '../Login/logouth'
+
  
 const user = {
   name: 'Tom Cook',
   email: 'tom@example.com',
   imageUrl:
-    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80%27',
+    'https://i.pinimg.com/1200x/93/fe/6c/93fe6c4c91b73140ca864de03805f8c1.jpg',
 }
 const navigation = [
-  { name: 'Dashboard', href: '#', current: true },
-  { name: 'Team', href: '#', current: false },
-  { name: 'Projects', href: '#', current: false },
-  { name: 'Calendar', href: '#', current: false },
-  { name: 'Reports', href: '#', current: false },
+  { name: 'Equipo', href: '#', current: false },
+  { name: 'Proyecto', href: '#', current: false },
+  { name: 'Calendario', href: '#', current: false },
+  { name: 'Informes', href: '#', current: false },
 ]
 const userNavigation = [
-  { name: 'Your profile', href: '#' },
-  { name: 'Settings', href: '#' },
-  { name: 'Sign out', href: '#' },
+  { name: 'Tu perfil', href: '#' },
+  { name: 'Ajustes', href: '#' },
 ]
  
 function classNames(...classes) {
@@ -42,8 +42,8 @@ export default function Example() {
               <div className="flex items-center">
                 <div className="shrink-0">
                   <img
-                    alt="Your Company"
-                    src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                    alt="Snoppy"
+                    src="/Snoppy.png"
                     className="size-8"
                   />
                 </div>
@@ -74,7 +74,7 @@ export default function Example() {
                     className="relative rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                   >
                     <span className="absolute -inset-1.5" />
-                    <span className="sr-only">View notifications</span>
+                    <span className="sr-only">Ver notificaciones</span>
                     <BellIcon aria-hidden="true" className="size-6" />
                   </button>
  
@@ -82,7 +82,7 @@ export default function Example() {
                   <Menu as="div" className="relative ml-3">
                     <MenuButton className="relative flex max-w-xs items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
                       <span className="absolute -inset-1.5" />
-                      <span className="sr-only">Open user menu</span>
+                      <span className="sr-only">Abrir menú de usuario</span>
                       <img
                         alt=""
                         src={user.imageUrl}
@@ -112,7 +112,7 @@ export default function Example() {
                 {/* Mobile menu button */}
                 <DisclosureButton className="group relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-white/5 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500">
                   <span className="absolute -inset-0.5" />
-                  <span className="sr-only">Open main menu</span>
+                  <span className="sr-only">Abrir menú principal</span>
                   <Bars3Icon aria-hidden="true" className="block size-6 group-data-open:hidden" />
                   <XMarkIcon aria-hidden="true" className="hidden size-6 group-data-open:block" />
                 </DisclosureButton>
@@ -155,7 +155,7 @@ export default function Example() {
                   className="relative ml-auto shrink-0 rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                 >
                   <span className="absolute -inset-1.5" />
-                  <span className="sr-only">View notifications</span>
+                  <span className="sr-only">Ver notificaciones</span>
                   <BellIcon aria-hidden="true" className="size-6" />
                 </button>
               </div>
